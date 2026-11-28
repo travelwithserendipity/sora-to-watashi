@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>そらとわたし</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="app-title">そらとわたし</h1>
+      <p class="app-subtitle">天気と体調の、小さな記録</p>
+    </header>
+
+    <!-- ホーム画面 -->
+    <main id="homeView" class="view view-active">
+      <section class="card card-date">
+        <p class="label">今日の日付</p>
+        <p id="todayDate" class="today-date">—</p>
+      </section>
+
+      <section class="card card-weather">
+        <div class="card-head">
+          <h2>今日の天気</h2>
+          <span class="badge badge-blue">日付単位で保存</span>
+        </div>
+        <p id="todayWeather" class="big-value">まだ記録がありません</p>
+        <p id="todayWeatherMeta" class="meta"></p>
+      </section>
+
+      <section class="card card-health">
+        <div class="card-head">
+          <h2>最新の気分・体調</h2>
+          <span id="latestTime" class="meta"></span>
+        </div>
+        <div id="latestRecordEmpty" class="empty">
+          まだ記録がありません。<br />下のボタンから、今日の様子を残してみましょう。
+        </div>
+        <dl id="latestRecord" class="record-dl hidden">
+          <div><dt>気分</dt><dd id="latestMood">—</dd></div>
+          <div><dt>食欲</dt><dd id="latestAppetite">—</dd></div>
+          <div><dt>エネルギー</dt><dd id="latestEnergy">—</dd></div>
+          <div><dt>体調</dt><dd id="latestCondition">—</dd></div>
+          <div><dt>メモ</dt><dd id="latestMemo">—</dd></div>
+        </dl>
+        <p id="todayCount" class="meta count-meta"></p>
+      </section>
+
+      <button id="goRecordBtn" class="btn btn-primary btn-large" type="button">
+        ＋ 今日の記録を追加
+      </button>
+      <p class="hint">1日に何回でも記録できます</p>
+    </main>
+
+    <!-- 記録画面 -->
+    <main id="recordView" class="view hidden">
+      <div class="view-head">
+        <button id="backHomeBtn" class="btn btn-ghost" type="button">← ホームへ戻る</button>
+        <h2 class="view-title">今日の記録</h2>
+        <p id="recordDateLabel" class="meta"></p>
+      </div>
+
+      <form id="recordForm" novalidate>
+        <!-- 天気 -->
+        <fieldset class="card field-card">
+          <legend>天気 <span class="required">必須</span></legend>
+          <div class="chip-group" data-group="weather">
+            <button type="button" class="chip" data-value="晴れ">☀️ 晴れ</button>
+            <button type="button" class="chip" data-value="くもり">☁️ くもり</button>
+            <button type="button" class="chip" data-value="雨">🌧️ 雨</button>
+            <button type="button" class="chip" data-value="雪">❄️ 雪</button>
+            <button type="button" class="chip" data-value="あられ">🌨️ あられ</button>
+            <button type="button" class="chip" data-value="その他">✨ その他</button>
+          </div>
+        </fieldset>
+
+        <!-- 気分 -->
+        <fieldset class="card field-card">
+          <legend>気分 <span class="required">必須</span></legend>
+          <div class="chip-group" data-group="mood">
+            <button type="button" class="chip" data-value="とても良い">とても良い</button>
+            <button type="button" class="chip" data-value="良い">良い</button>
+            <button type="button" class="chip" data-value="普通">普通</button>
+            <button type="button" class="chip" data-value="悪い">悪い</button>
+            <button type="button" class="chip" data-value="とても悪い">とても悪い</button>
+          </div>
+        </fieldset>
+
+        <!-- 食欲 -->
+        <fieldset class="card field-card">
+          <legend>食欲 <span class="required">必須</span></legend>
+          <div class="chip-group" data-group="appetite">
+            <button type="button" class="chip" data-value="普通">普通</button>
+            <button type="button" class="chip" data-value="いつもより食べたい">いつもより食べたい</button>
+            <button type="button" class="chip" data-value="空腹ではないが食べたい">空腹ではないが食べたい</button>
+            <button type="button" class="chip" data-value="食欲がない">食欲がない</button>
+          </div>
+        </fieldset>
+
+        <!-- エネルギー -->
+        <fieldset class="card field-card">
+          <legend>エネルギー <span class="required">必須</span></legend>
+          <div class="chip-group" data-group="energy">
+            <button type="button" class="chip" data-value="元気">元気</button>
+            <button type="button" class="chip" data-value="普通">普通</button>
+            <button type="button" class="chip" data-value="だるい">だるい</button>
+            <button type="button" class="chip" data-value="疲労困憊">疲労困憊</button>
+          </div>
+        </fieldset>
+
+        <!-- 体調：複数選択可 -->
+        <fieldset class="card field-card">
+          <legend>体調 <span class="optional">複数えらべます・必須</span></legend>
+          <div class="chip-group chip-group-multi" data-group="condition">
+            <button type="button" class="chip" data-value="頭痛">頭痛</button>
+            <button type="button" class="chip" data-value="肩こり">肩こり</button>
+            <button type="button" class="chip" data-value="腹痛">腹痛</button>
+            <button type="button" class="chip" data-value="倦怠感">倦怠感</button>
+            <button type="button" class="chip" data-value="特になし">特になし</button>
+          </div>
+          <p class="field-hint">「特になし」を選ぶと、他の体調は外れます。</p>
+        </fieldset>
+
+        <!-- メモ -->
+        <section class="card field-card">
+          <label for="memoInput" class="field-label">メモ <span class="optional">任意</span></label>
+          <textarea id="memoInput" rows="4" placeholder="今日の様子、気づいたことなど…"></textarea>
+        </section>
+
+        <p id="formError" class="error hidden" role="alert"></p>
+
+        <button class="btn btn-primary btn-large" type="submit">保存する</button>
+        <button id="cancelBtn" class="btn btn-secondary" type="button">キャンセル</button>
+      </form>
+    </main>
+
+    <nav class="bottom-nav" aria-label="メインナビゲーション">
+      <button id="navHome" class="nav-btn nav-active" type="button">🏠 ホーム</button>
+      <button id="navRecord" class="nav-btn" type="button">✏️ 記録する</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

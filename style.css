@@ -1,0 +1,88 @@
+/* そらとわたし - style.css */
+:root{
+  --blue:#a8c8ec; --blue-light:#dbeafe; --blue-pale:#eef4ff;
+  --ivory:#fffdf7; --ivory-card:#ffffff;
+  --lavender:#ddd6fe; --lavender-light:#ede9fe;
+  --yellow:#fef3c7; --yellow-strong:#fde68a;
+  --text:#334155; --muted:#64748b; --border:#e2e8f0;
+  --primary:#7aa8d8; --primary-hover:#5f96cc;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(180deg,var(--blue-pale) 0%,var(--ivory) 45%,var(--lavender-light) 100%);
+  color:var(--text); min-height:100vh;
+}
+.app{max-width:680px;margin:0 auto;padding:20px 16px 96px}
+.app-header{text-align:center;padding:12px 0 8px}
+.app-title{font-size:32px;letter-spacing:.08em;margin:0;font-weight:800}
+.app-subtitle{color:var(--muted);margin:6px 0 0;font-size:14px}
+.view.hidden,.hidden{display:none !important}
+.card{
+  background:var(--ivory-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin:14px 0;
+  box-shadow:0 4px 16px rgba(122,168,216,.10);
+}
+.card-weather{background:linear-gradient(135deg,#fff 60%,var(--blue-light))}
+.card-health{background:linear-gradient(135deg,#fff 60%,var(--lavender-light))}
+.card-date{background:var(--yellow);border-color:#fde68a;text-align:center}
+.label{font-size:12px;color:var(--muted);margin:0;letter-spacing:.1em}
+.today-date{font-size:22px;font-weight:700;margin:6px 0 0}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card-head h2{font-size:17px;margin:0}
+.badge{font-size:11px;padding:4px 8px;border-radius:999px;background:var(--blue-light);color:#35608f;white-space:nowrap}
+.big-value{font-size:26px;font-weight:700;margin:12px 0 4px}
+.meta{color:var(--muted);font-size:13px;margin:4px 0}
+.count-meta{margin-top:12px}
+.empty{color:var(--muted);line-height:1.7;padding:10px 0}
+.record-dl{margin:10px 0 0}
+.record-dl>div{display:flex;gap:12px;padding:9px 0;border-top:1px dashed var(--border)}
+.record-dl dt{width:88px;flex-shrink:0;color:var(--muted);font-size:14px}
+.record-dl dd{margin:0;font-weight:600}
+.btn{
+  border:none;cursor:pointer;border-radius:999px;font-weight:700;
+  min-height:52px;padding:12px 20px;font-size:16px;width:100%;
+}
+.btn-large{min-height:60px;font-size:17px;margin-top:10px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(122,168,216,.35)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:#fff;border:1.5px solid var(--border);color:var(--text);margin-top:10px}
+.btn-ghost{background:transparent;color:var(--primary-hover);width:auto;min-height:44px;padding:8px 4px}
+.hint{text-align:center;color:var(--muted);font-size:13px}
+.view-head{margin-top:6px}
+.view-title{font-size:24px;margin:4px 0}
+.field-card legend,.field-label{font-weight:700;font-size:16px}
+.required{font-size:11px;background:#fee2e2;color:#991b1b;padding:2px 7px;border-radius:999px;vertical-align:middle}
+.optional{font-size:11px;background:var(--yellow);color:#92400e;padding:2px 7px;border-radius:999px;vertical-align:middle}
+.chip-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{
+  border:1.5px solid var(--border);background:#fff;color:var(--text);
+  padding:12px 16px;border-radius:999px;font-size:15px;cursor:pointer;
+  min-height:48px;font-weight:600;
+}
+.chip:hover{border-color:var(--blue)}
+.chip.is-selected{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip-group-multi .chip.is-selected{background:#a78bfa;border-color:#a78bfa}
+.field-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+textarea{
+  width:100%;margin-top:10px;border:1.5px solid var(--border);border-radius:12px;
+  padding:12px;font-size:16px;font-family:inherit;resize:vertical;background:#fff;
+}
+textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:12px 14px;border-radius:12px;line-height:1.6}
+.bottom-nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:14px;
+  width:min(680px,calc(100% - 24px));display:flex;gap:10px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:999px;padding:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.08);z-index:10;
+}
+.nav-btn{flex:1;border:none;background:transparent;border-radius:999px;min-height:48px;font-size:15px;font-weight:700;cursor:pointer;color:var(--muted)}
+.nav-btn.nav-active{background:var(--blue-light);color:#1e3a5f}
+@media (min-width:640px){
+  .app{padding-top:28px}
+  .app-title{font-size:38px}
+  .chip{padding:12px 18px}
+}
